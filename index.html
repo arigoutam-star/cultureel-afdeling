@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultureel Afdeling | Kedgree Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Space+Mono:wght@400;700&family=Syncopate:wght@400;700&family=Libre+Baskerville:italic&display=swap" rel="stylesheet">
+    <style>
+        :root { --dutch: #ff4f00; --gold: #d4af37; --bg: #0a0a08; --old-paper: #c2b280; }
+        body { font-family: 'Space Mono', monospace; background-color: var(--bg); color: #a1a1aa; overflow-x: hidden; }
+        .old-font { font-family: 'IM Fell English SC', serif; }
+        .title-font { font-family: 'Syncopate', sans-serif; }
+        .serif-font { font-family: 'Libre Baskerville', serif; }
+
+        /* Film Grain & Age Effect */
+        .vintage-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            pointer-events: none; opacity: 0.15; z-index: 1000;
+        }
+        .sepia-filter { filter: sepia(0.4) contrast(1.1) brightness(0.9); }
+        
+        .glass-card { 
+            background: rgba(20, 20, 18, 0.8); 
+            border: 1px solid rgba(212, 175, 55, 0.2); 
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+        }
+        
+        /* Video Container */
+        .video-vault {
+            position: relative; width: 100%; height: 300px;
+            background: #000; border: 2px solid #1a1a1a;
+            overflow: hidden; display: flex; align-items: center; justify-content: center;
+        }
+        .video-vault::after {
+            content: "ARCHIVE_FOOTAGE_LOADING...";
+            font-size: 10px; color: var(--gold); opacity: 0.5; letter-spacing: 5px;
+        }
+
+        .timeline-spine {
+            position: absolute; left: 50%; width: 1px; height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            transform: translateX(-50%);
+        }
+
+        .editable-active { outline: 1px dashed var(--gold); background: rgba(212, 175, 55, 0.05); }
+    </style>
+</head>
+<body class="sepia-filter">
+
+    <div class="vintage-overlay"></div>
+
+    <nav class="fixed w-full z-[900] px-8 py-6 flex justify-between items-center bg-black/90 border-b border-amber-900/40 backdrop-blur-md">
+        <div class="flex items-center space-x-4">
+            <div class="w-2 h-2 bg-orange-600 rounded-full animate-pulse"></div>
+            <span class="old-font text-lg text-amber-500 tracking-widest uppercase">Cultureel Afdeling // Kedgree Node</span>
+        </div>
+        <div class="hidden lg:flex space-x-10 text-[9px] uppercase tracking-[0.4em] font-bold text-slate-500">
+            <a href="#history" class="hover:text-amber-500 transition">Archives</a>
+            <a href="#vexillo" class="hover:text-amber-500 transition">Science</a>
+            <a href="#tourism" class="hover:text-amber-500 transition">Liaison</a>
+        </div>
+        <button onclick="unlockArchive()" class="text-[9px] border border-amber-600/30 px-6 py-2 hover:bg-amber-600 hover:text-black transition uppercase font-bold tracking-widest">Override: 19821982</button>
+    </nav>
+
+    <section class="min-h-screen flex flex-col justify-center items-center relative text-center px-6">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/asfalt-dark.png')] opacity-30"></div>
+        <h1 class="old-font text-7xl md:text-[12rem] text-white leading-none opacity-90">KEDGREE</h1>
+        <p class="serif-font text-xl md:text-3xl text-amber-600 italic mb-12">"Preserving the Sovereign Standards of the Red Earth"</p>
+        <div class="w-px h-32 bg-gradient-to-b from-amber-600 to-transparent"></div>
+    </section>
+
+    <section id="history" class="py-32 relative bg-[#080806]">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="title-font text-center text-amber-700 mb-24 tracking-[0.8em] text-[10px] uppercase">Maritime_Chronology</h2>
+            
+            <div class="relative">
+                <div class="timeline-spine"></div>
+
+                <div class="flex flex-col md:flex-row items-center mb-40">
+                    <div class="md:w-1/2 md:pr-12 text-right">
+                        <span class="old-font text-amber-600 text-2xl">Anno 1750</span>
+                        <h3 class="text-2xl text-white mb-4 uppercase tracking-widest">Dutch VOC Anchorage</h3>
+                        <p class="text-xs leading-relaxed opacity-50 uppercase tracking-tighter">The Hooghly River gateway. Dutch pilots navigated the 'Kedgree Sands' to establish the most vital maritime node in the Bengal Delta.</p>
+                    </div>
+                    <div class="md:w-1/2 mt-8 md:mt-0">
+                        <div class="video-vault glass-card">
+                            </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row-reverse items-center mb-40">
+                    <div class="md:w-1/2 md:pl-12 text-left">
+                        <span class="old-font text-amber-600 text-2xl">Anno 1851</span>
+                        <h3 class="text-2xl text-white mb-4 uppercase tracking-widest">The Electric Nerve</h3>
+                        <p class="text-xs leading-relaxed opacity-50 uppercase tracking-tighter">The first telegraph line in British India. A pulse sent from Kedgree resonated globally, marking the dawn of modern diplomacy.</p>
+                    </div>
+                    <div class="md:w-1/2 mt-8 md:mt-0">
+                        <div class="video-vault glass-card">
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vexillo" class="py-32 bg-black px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="title-font text-amber-700 mb-12 tracking-[0.6em] text-[10px] uppercase">Geographic_Induction</h2>
+            <div class="glass-card p-12">
+                <p class="serif-font text-2xl italic text-amber-100 mb-8">"Chromatics of the Rarh Soil"</p>
+                <div class="h-24 w-full bg-[#5c2a18] shadow-inner mb-8 flex items-center justify-center">
+                    <span class="text-[10px] uppercase tracking-[1em] text-black font-bold">Laterite_Red_01</span>
+                </div>
+                <p class="text-[10px] uppercase leading-loose opacity-40">Each sovereign flag in the archive is photographed against the native earth of Khejuri to test chromatic contrast and historical resonance.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 border-t border-amber-900/20 px-8 text-center">
+        <div class="max-w-7xl mx-auto opacity-30 text-[9px] uppercase tracking-[0.5em]">
+            <p class="mb-6">&copy; 2026 Cultureel Afdeling, Kedgree</p>
+            <div class="flex justify-center space-x-12 italic">
+                <span>Liaison: LiveKedgree</span>
+                <span>Archive: Care of Khejuri</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playMorse() {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine'; osc.frequency.setValueAtTime(900, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.15);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.15);
+        }
+        function unlockArchive() {
+            const key = prompt("INPUT_DIPLOMATIC_KEY:");
+            if (key === "19821982") {
+                playMorse();
+                alert("ACCESS GRANTED. ARCHIVE IS NOW EDITABLE.");
+                document.querySelectorAll('h1, h2, h3, p, span, div').forEach(el => {
+                    if (el.innerText.length > 3 && !el.onclick) {
+                        el.contentEditable = "true";
+                        el.classList.add('editable-active');
+                    }
+                });
+            } else { alert("ACCESS DENIED."); }
+        }
+    </script>
+</body>
+</html>
